@@ -1,0 +1,14 @@
+/.lake/
+/.private/
+/AGENTS.md
+/LITERATURE.md
+/REVIEW.md
+.DS_Store
+*.olean
+*.ilean
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz

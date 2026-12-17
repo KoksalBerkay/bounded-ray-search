@@ -1,0 +1,305 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact thresholds and sharp asymptotics for bounded star search},pdfauthor={K\"oksal Berkay Denkta\c{s}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\CR}{CR}
+\title[Exact thresholds for bounded star search]{Exact thresholds and sharp asymptotics\\for bounded star search}
+\author{K\"oksal Berkay Denkta\c{s}}
+\thanks{ORCID: \href{https://orcid.org/0009-0008-9261-1007}{0009-0008-9261-1007}.}
+\subjclass[2020]{68W27, 68Q25, 90B40}
+\keywords{Online algorithms, competitive analysis, bounded star search, linear recurrence}
+\begin{document}
+\begin{abstract}
+A searcher knows a lower and an upper bound on the distance to an immobile target, but not which of \(m\) rays contains it. I characterize the optimal deterministic search by a scalar equation on an exact interval. The endpoints arise from the first positive zeros of a single family of recurrence polynomials. This proves the crossover, limiting-strategy, and monotonicity claims of Bose, De Carufel, and Durocher, and gives the necessary feasibility correction to their assertion of unrestricted ordered existence. I also determine the leading constant of the competitive-ratio gap as the upper bound tends to infinity.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+At a junction with three corridors, a robot knows that a landmark is between one and two units away. It could search each corridor to depth two. That guarantees a worst-case distance at most nine times the direct distance. The optimal rule instead first searches one corridor to depth \((\sqrt{17}-1)/2\), then searches the other two and finally returns to finish the first. Its guarantee is \(4+\sqrt{17}<9\). That first partial trip is forced by the distance bounds: it balances the worst-case ratio on the third corridor against the return to the first.
+
+Here the domain is the star metric of \(m\ge2\) rays with a shared origin. The searcher follows a deterministic continuous rectifiable path starting at the origin, travels on the rays, and can change rays only at the origin. The target is fixed, is detected on contact, and has distance \(D\in[\lambda,\Lambda]\), with \(0<\lambda\le\Lambda<\infty\). The competitive ratio of a deterministic strategy is the supremum of its travel distance divided by \(D\), over the choice of ray and \(D\). I write \(C_m(\rho)\) for the optimal ratio, where \(\rho=\Lambda/\lambda\). There is no randomness, forecast, or cost per turn.
+
+The unbounded version is classical \cite{BYCR,Gal}. Schuierer \cite{Schuierer}, Icking, Klein, and Langetepe \cite{IKL}, and L\'opez-Ortiz and Schuierer \cite{LOS} studied the bounded version through its inverse: for a given competitive ratio, compute the greatest reachable distance. That line of work already yielded optimal-strategy algorithms, and L\'opez-Ortiz and Schuierer determined the \(\Theta((\log\rho)^{-2})\) order of the large-\(\rho\) improvement. Bose, De Carufel, and Durocher \cite{BCDpre,BCD} solved the direct characterization for two rays and posed four specific claims for general \(m\): identify the relevant root of a boundary polynomial system, determine exactly when the number of partial trips changes, identify the pointwise limit, and order the zero-boundary roots. The present paper resolves those four claims directly and establishes the exact leading constant of the large-\(\rho\) gap, complementing the earlier algorithmic work. The analysis is specific to pathwise search: expanding search \cite{ADL}, clearance under a travel budget \cite{AV}, and search with predictions or limited randomness \cite{Angelopoulos,Krizanc} have different objectives or information.
+
+The proof has four parts. Section~3 reduces any continuous deterministic path (handling \(\rho=1\) directly by the triangle inequality) to a finite nondecreasing cyclic list of excursions governed by linear inequalities \((xI-A_n)a\ge\rho c_n\) and an initial-sum bound. Section~4 shows that the first positive zeros of a single recurrence family \(u_j(t)\) yield positive eigenvectors of \(A_s\), making \(xI-A_n\) inverse-positive and turning the inverse reach function \(R_n(x)\) into a strictly increasing curve. Section~5 glues these reach curves across exact crossover thresholds \(T_n\), resolves the Bose--De Carufel--Durocher polynomial system, and isolates the feasibility condition needed for ordered existence. Section~6 identifies the unique unbounded limit via a discrete maximum principle and a second-difference contraction, and Section~7 brackets \(u_j\) between two trigonometric solutions of the same recurrence to extract the leading asymptotic constant.
+
+\section{Main results}
+Throughout the proof I divide all lengths by \(\lambda\), so the allowed distances are \([1,\rho]\). Put
+\[
+q=\frac{m}{m-1},\qquad b=\frac1q,\qquad
+\mu_*=\frac{m^m}{(m-1)^{m-1}},\qquad t_*=\frac1{\mu_*}.
+\]
+For \(t\ge0\), define the recurrence polynomials
+\[
+u_j(t)=1\quad(0\le j<m),\qquad
+u_j(t)=u_{j-1}(t)-t u_{j-m}(t)\quad(j\ge m).
+\]
+Let \(t_j\) be the smallest positive zero of \(u_j\), for \(j\ge m\). I prove below that all of these zeros exist and that \(t_j\) decreases strictly to \(t_*\). Define \(\mu_0=0\) and \(\mu_s=1/t_{s+m-1}\) for \(s\ge1\).
+
+To encode the competitive-ratio constraints for \(n\) partial excursions followed by \(m\) visits to depth \(\rho\), define for \(n\ge1\) an \(n\)-by-\(n\) matrix \(A_n\), a column \(c_n\), and, for \(x>\mu_n\), a column \(v_n(x)\) by
+\[
+ \begin{aligned}
+ (A_n)_{ij}&=\mathbf 1_{\{j\le i+m-1\}},&
+ (c_n)_i&=\max\{0,i+m-n\}\qquad (0\le i,j<n),\\
+ v_n(x)&=(xI-A_n)^{-1}c_n. &&
+ \end{aligned}
+\]
+Here \((c_n)_i\) counts the tail visits of depth \(\rho\) preceding the \((i+m)\)-th step (in particular \((c_n)_{n-1}=m-1\)), and Section~4 proves that \(xI-A_n\) is invertible for \(x>\mu_n\). The reach function, which represents the maximal upper bound \(\rho\) achievable with ratio \(1+2x\) using \(n\) partial excursions, is
+\[
+ \begin{split}
+ R_n(x)&=\frac{x}{(m-1-n)_++\sum_{j<\min\{n,m-1\}}(v_n(x))_j},\\
+ R_0(x)&=\frac{x}{m-1}\quad(x>0).
+ \end{split}
+\]
+Here \((z)_+ = \max(0,z)\). Finally set
+\begin{equation}
+ T_n=\frac{1}{u_{n+m-1}(t_{n+2m-2})}\qquad(n\ge0).
+ \label{eq:T}
+\end{equation}
+
+\begin{theorem}[Exact bounded search]\label{thm:exact}
+The thresholds \(1=T_0<T_1<T_2<\cdots\) tend to infinity. For every \(\rho\ge1\), choose the unique \(n\) satisfying \(T_n\le\rho<T_{n+1}\). There is a unique solution \(x\) of \(R_n(x)=\rho\) with
+\[
+ \mu_{n+m-1}\le x<\mu_{n+m}.
+\]
+Then \(C_m(\rho)=1+2x\). A canonical optimal strategy visits the rays cyclically. For \(n=0\) it simply makes \(m\) visits to depth \(\rho\). For \(n\ge1\) and \(T_n<\rho<T_{n+1}\), its first \(n\) depths are \(a_j=\rho(v_n(x))_j\), which satisfy \(1<a_0<\cdots<a_{n-1}<\rho\), followed by \(m\) visits to depth \(\rho\). If \(n\ge1\) and \(\rho=T_n\), then \(a_{n-1}=\rho\) is already the first of the \(m\) visits to depth \(\rho\); the optimal strategy has \(n-1\) strict partial depths \(a_0,\ldots,a_{n-2}\) followed by \(m\) visits to depth \(\rho\), agreeing with the \(n-1\) description at its right endpoint \(x=\mu_{n+m-1}\).
+\end{theorem}
+
+\begin{theorem}[Limits]\label{thm:limits}
+For each fixed \(m\ge2\), the excursion depths of the optimal canonical strategy, in the original units, converge pointwise as \(\Lambda\to\infty\) with \(\lambda\) fixed to
+\[
+ f_\infty(j)=\lambda\,\frac{m(j+m)}{(m-1)^2}\,q^j\qquad(j\ge0).
+\]
+Writing \(C_m(\infty)=1+2\mu_*\), the leading competitive-ratio gap is
+\begin{equation}
+ \lim_{\rho\to\infty}(\log\rho)^2\bigl(C_m(\infty)-C_m(\rho)\bigr)
+ =\mu_*\,m(m-1)\pi^2(\log q)^2 .
+ \label{eq:constant}
+\end{equation}
+All logarithms in this formula are natural.
+\end{theorem}
+
+\section{From trajectories to inequalities}
+The reduction begins with an arbitrary deterministic strategy, without assuming cyclic ray order. Along the history in which no target has yet been found, the searcher traces a fixed continuous rectifiable path \(\gamma\) starting at the origin. If the strategy has finite competitive ratio, it reaches all \(m\) points at depth \(\rho\) in finite travel; let \(T\) be the first time every ray has been visited to depth \(\rho\), so \(\gamma|_{[0,T]}\) has finite length.
+
+When \(\rho=1\), the target lies at distance \(1\) on one of the \(m\) rays. Let \(t_1<\cdots<t_m\) be the first arrival times of \(\gamma\) at those \(m\) points. In the star metric, the origin is at distance \(1\) from \(\gamma(t_1)\) and any two distinct endpoints are at distance \(2\) from each other, so the triangle inequality gives travel at least \(1+2(m-1)=2m-1\) to reach the last endpoint. Visiting the \(m\) endpoints in turn attains ratio \(2m-1\), which proves Theorem~\ref{thm:exact} for \(\rho=1\) (where \(n=0\), \(T_0=1\), and \(x=m-1\)). The same triangle-inequality argument shows that for any \(\rho\ge1\), no strategy can achieve competitive ratio strictly below \(2m-1\), so \(x\ge m-1\) whenever a strategy has ratio at most \(1+2x\).
+
+Assume now that \(\rho>1\). The open set \(\{t\in[0,T]:\gamma(t)\ne0\}\) decomposes into connected excursion intervals on single rays: completed trips leaving and returning to the origin, together with a final incomplete trip reaching depth \(\rho\) on the last ray. A completed trip of maximum depth \(d\) has length at least \(2d\), so only finitely many excursions on \([0,T]\) have depth greater than \(1\). Keep those finitely many excursions in chronological order, replace each by a straight excursion of depth \(\min(d,\rho)\) (appending the return after the final excursion affects no target hit), and drop any excursion that does not strictly increase the greatest depth visited on its ray. Replacing each kept trip by a straight excursion of depth \(\min(d,\rho)\) and dropping all other excursions can only decrease the cumulative travel before each kept step. For every target at \(D\in(1,\rho]\), its first hit occurs on the same kept excursion at no greater total travel. A target at \(D=1\) on ray \(r\) may lose an omitted visit of depth \(1\), but if ray \(r\) is first visited beyond depth \(1\) after cumulative prior travel \(2S\), then in the original path any target at \(D=1+\varepsilon\in(1,\rho]\) on ray \(r\) requires travel at least \(2S+1+\varepsilon\); dividing by \(1+\varepsilon\) and letting \(\varepsilon\downarrow0\) gives \(2S+1\le1+2x\), so the later visit to \(1\) satisfies the same ratio bound.
+
+For \(\rho>1\), encode the current frontier on an unvisited ray as \(1\), on a partially searched ray as its greatest visited depth, and on a completed ray as \(+\infty\). Let \(S\) be the sum of the completed excursion depths. A strategy with ratio at most \(1+2x\) must satisfy \(S\le xF\) at every step start for every finite frontier \(F\): since \(F<\rho\), a target at distance \(D\in(F,\rho]\) just beyond \(F\) still requires travel of at least \(2S+D\), and letting \(D\downarrow F\) gives \(S\le xF\). Conversely, these inequalities suffice for a list of straight excursions that completes every ray, because a new target hit on an excursion with old frontier \(F\) has \(D\ge F\) and is hit at cost \(2S+D\le(1+2x)D\).
+
+\begin{lemma}[Canonical reduction]\label{lem:canonical}
+For \(\rho>1\), if any strategy has ratio at most \(1+2x\), so does a cyclic strategy whose depths are nondecreasing and whose last \(m\) excursions have depth \(\rho\). Before these \(m\) excursions all depths are in \((1,\rho)\), and each visit strictly extends its ray.
+\end{lemma}
+\begin{proof}
+First replay the original depths, always assigning the next depth to a ray with smallest frontier and skipping it if it cannot increase that frontier. At each stage the sorted frontiers of the replay dominate the original ones, coordinate by coordinate. To see this, count the frontiers below a fixed finite level \(y\). When a frontier rises from \(f\) to \(z\), the count decreases exactly if \(f<y\le z\). If the counts were tied and the original count decreases, the replay must have a frontier below \(y\); it raises the smallest of these to the same \(z\), so its count decreases too. This includes completion, when \(z=+\infty\). The replay's prefix travel is no greater than the original prefix travel, so the frontier inequalities still hold. Domination implies that all rays are completed at the end.
+
+Next consider consecutive useful depths \(L>K\) in the replay. Just before these steps the two least frontiers are \(g\le h\). After the first step the least frontier must be below \(K\), since the second is useful; it follows that \(h<K\), and that this intermediate least frontier is \(h\). Swapping the two steps still raises \(g\) and \(h\), has the same intermediate least frontier \(h\), and uses the smaller intermediate prefix cost. The final frontiers and cost are unchanged. Thus an adjacent inversion can be removed without losing feasibility, and sorting takes finitely many such swaps. In the sorted list, each useful depth is at least every earlier depth (and greater than \(1\)), so the newly updated frontier is at least every other frontier; maintaining the rays in a queue and moving the updated ray to the back preserves nondecreasing frontier order and visits the rays cyclically. Because every ray is completed and every step strictly extends its ray, the last \(m\) visits have depth \(\rho\) and all earlier depths lie in \((1,\rho)\).
+\end{proof}
+
+For a cyclic list with \(n\) strict partial depths, write \(a_j=\rho\) for the tail \(j\ge n\). The first visit to the last unvisited ray, and the next visit after each partial excursion, yield precisely
+\begin{equation}
+ \sum_{j=0}^{m-2} a_j\le x,\qquad
+ \sum_{j=0}^{i+m-1} a_j\le x a_i\quad(0\le i<n).
+ \label{eq:inequalities}
+\end{equation}
+The second group follows by placing the target just beyond \(a_i\); it is meaningful since the next visit strictly extends that frontier. The first group also controls all earlier first visits. Conversely all valid targets are first reached in one of these visits, so the inequalities suffice. For the same reason, if a nominal last partial depth is already \(\rho\), keeping its inequality is sufficient, though not required by the physical trajectory. Moving the tail terms \(a_j=\rho\) (\(j\ge n\)) to the right-hand side rewrites the second group of \eqref{eq:inequalities}, for \(n\ge1\), in matrix form as \((xI-A_n)a\ge\rho c_n\).
+
+\section{The positive root and the reach curve}
+\begin{lemma}[First zeros]\label{lem:zeros}
+For \(J\ge m\), \(t_J\) exists, \(u_i(t_J)>0\) for \(i<J\), and \(t_m=1\). Moreover \(t_J>t_{J+1}>t_*\) and \(t_J\to t_*\). For \(s\ge1\), \(A_s\) has a positive eigenvector
+\[
+ w_i=u_{s-1-i}(t_{s+m-1})\quad(0\le i<s)
+\]
+with eigenvalue \(\mu_s\). Every real eigenvalue of \(A_s\) has absolute value at most \(\mu_s\).
+\end{lemma}
+\begin{proof}
+On a positive prefix put \(r_i=u_i/u_{i-1}\). The initial ratios are \(1\), and
+\begin{equation}
+ r_i=1-\frac{t}{r_{i-m+1}\cdots r_{i-1}}\qquad(i\ge m).
+ \label{eq:ratios}
+\end{equation}
+The first zero occurs at \(t_m=1\) for \(r_m\). Inductively, on \([0,t_{i-1})\) the earlier ratios are positive and nonincreasing in \(t\), so \(r_i\) is continuous and strictly decreasing. It starts at \(1\) and tends to \(-\infty\) as \(t\uparrow t_{i-1}\): its denominator contains the previous ratio, which goes to zero, and all other factors are at most \(1\). Thus it has a unique zero there, and the positive-prefix construction also shows this is the smallest positive zero of \(u_i\).
+
+At \(t=t_*\), all ratios exceed \(b\), since the previous \(m-1\) ratios exceeding \(b\) make the right side greater than \(1-t_*/b^{m-1}=b\). By the same argument there is no positive zero at any \(t\le t_*\). If \(t_*<t<\inf_J t_J\), all ratios are positive. They are nonincreasing in their index by \eqref{eq:ratios}: sliding the denominator one place replaces an earlier factor by a no larger one. They are bounded below by \(t>0\), since positivity of the next ratio forces the product in its denominator to exceed \(t\), and all factors are at most \(1\). Their limit \(r\in(0,1]\) obeys \(t=r^{m-1}(1-r)\le b^{m-1}(1-b)=t_*\), a contradiction. The last inequality follows, for example, by maximizing the function on \([0,1]\).
+
+Now take \(t=t_{s+m-1}\). The recurrence telescopes to
+\[
+ u_\ell(t)-u_{s+m-1}(t)
+ =t\sum_{j=\max\{0,\ell-m+1\}}^{s-1}u_j(t)
+ \qquad(0\le\ell<s).
+\]
+For \(\ell<m-1\) the left side is unchanged if \(\ell\) is replaced by \(m-1\); this gives the same lower summation index. Setting \(\ell=s-1-i\) and \(j'=s-1-j\) turns the range \(\max\{0,\ell-m+1\}\le j\le s-1\) into \(0\le j'\le\min\{s-1,i+m-1\}\), and using \(u_{s+m-1}(t)=0\) gives \(A_s w=\mu_s w\). Positivity has already been shown. For any real vector \(z\), \(\|A_s z\|_w\le\mu_s\|z\|_w\) in the weighted maximum norm \(\|z\|_w=\max_i |z_i|/w_i\), which proves the eigenvalue bound.
+\end{proof}
+
+For \(x>\mu_n\), the weighted norm shows \(L_x=xI-A_n\) is injective and hence invertible. Its inverse preserves nonnegativity. Indeed, if \(L_x z\ge0\) and \(\min_i z_i/w_i=\tau<0\), at a minimizing coordinate \(i\) one has
+\[
+ (L_xz)_i\le (x-\mu_n)\tau w_i<0.
+\]
+If \(L_xz\ge0\) and is nonzero, \(z\) is strictly positive. Otherwise a zero coordinate of \(z\) forces every coordinate appearing in that row of \(A_n\) to be zero. Each row contains column \(0\), and row \(i\) contains \(i+1\) if \(i+1<n\); propagating yields \(z=0\), a contradiction.
+
+The inequalities \(a\ge0\) and \(L_xa\ge \rho c_n\) with \(\rho>0\) are impossible at \(x\le\mu_n\). At a minimum ratio \(\tau=\min_i a_i/w_i\ge0\), the same estimate now gives \((L_xa)_i\le0\). Equality forces all coordinates in its row to have ratio \(\tau\), so the minimum propagates to all coordinates. Thus \(a=\tau w\) and \(L_xa=(x-\mu_n)\tau w\le0\), contradicting the nonzero vector \(\rho c_n\).
+
+Consequently any feasible \(n\)-prefix has \(x>\mu_n\) and \(a\ge\rho v_n(x)\) componentwise. The function \(v_n\) is continuous by finite-dimensional inversion and strictly decreases componentwise, because for \(x<y\)
+\[
+ L_x\bigl(v_n(x)-v_n(y)\bigr)=(y-x)v_n(y)>0.
+\]
+It follows that \(R_n(x)\) is continuous and strictly increasing. Its limit at infinity is infinity: compare \(v_n(x)\) with \(K w/(x-\mu_n)\) using \(K w\ge c_n\). Its right-hand limit at \(\mu_n\) is zero: row \(i\) of \(L_x v_n(x)=c_n\ge0\) and positivity of \(v_n\) give \((v_n(x))_{i+1}\le x(v_n(x))_i\) for \(i+1<n\), so if the first coordinate of \(v_n\) stayed bounded as \(x\downarrow\mu_n\), every later coordinate would stay bounded too, and taking a convergent subsequence would produce the excluded system at \(\mu_n\). In particular \(R_n(x)=\rho\) has a unique solution on \(x>\mu_n\) for every \(\rho>0\). This argument applies directly to \(R_0\) as well.
+
+At any fixed \(x>\mu_n\), \eqref{eq:inequalities} and \(a\ge\rho v_n(x)\) show \(\rho\le R_n(x)\). The equality candidate at \(\rho=R_n(x)\) is obtained by setting \(a=\rho v_n(x)\) and extending by the constant tail. It satisfies the first inequality at equality. When \(n\ge1\), the first row gives \(x a_0=\sum_{j=0}^{m-1}a_j=x+a_{m-1}\), so \(a_0=1+a_{m-1}/x>1\); subtracting adjacent rows gives \(x(a_{i+1}-a_i)=a_{i+m}>0\) for \(i+1<n\). Thus the only remaining test is \(a_{n-1}\le\rho\). If a feasible vector with genuine partial depths attains \(\rho=R_n(x)\), it agrees with the candidate: the first sum forces equality in its first coordinate, then zero coordinates of \(a-\rho v_n(x)\) propagate through the rows of \(A_n\).
+
+\section{Exact crossovers and the conjecture}
+For \(n\ge1\), append \(m-1\) entries equal to \(1\) to \(v_n(\mu_{n+m-1})\). This gives the positive eigenvector of \(A_{n+m-1}\) normalized to have last entry \(1\): the last \(m\) rows of \(A_{n+m-1}\) are identical, so the eigenvector's last \(m\) entries are all \(1\); its first \(n\) entries solve the defining equations for \(v_n\). Hence the last coordinate of \(v_n(\mu_{n+m-1})\) is \(1\). Strict decrease of that coordinate shows that the equality candidate is feasible exactly for \(x\ge\mu_{n+m-1}\). No other feasible \(n\)-prefix can exist below that threshold either, since any feasible \(n\)-prefix satisfies \(\rho\ge a_{n-1}\ge\rho(v_n(x))_{n-1}\), forcing \((v_n(x))_{n-1}\le1\).
+
+At \(x=\mu_{n+m}\), the same normalized eigenvector source shows that \(v_{n+1}(x)\) extends \(v_n(x)\) by a final \(1\). Thus
+\begin{equation}
+ R_n(\mu_{n+m})=R_{n+1}(\mu_{n+m}) \qquad(n\ge0).
+ \label{eq:glue}
+\end{equation}
+For \(n=0\) this uses the same relation \(v_1(\mu_m)=1\) and the definition of \(R_0\). Whenever \(x>\mu_{n+1}\), the difference of the restricted equations is
+\[
+ L_x \bigl(v_{n+1}(x)|_{[0,n)}-v_n(x)\bigr)
+ =e\,\bigl((v_{n+1}(x))_n-1\bigr),\quad
+ e_i=\mathbf 1_{\{i+m-1\ge n\}} .
+\]
+Here \(L_x=xI-A_n\) and \(e\ne0\) for \(n\ge1\). For \(x>\mu_{n+m}\) the factor is strictly negative, so the first-sum denominator of \(R_{n+1}\) is smaller and \(R_{n+1}(x)>R_n(x)\). If \(n<m-1\), the comparison includes the additional term \((v_{n+1}(x))_n-1<0\) replacing a unit contribution; for \(n=0\) this direct replacement proves the whole comparison. Note that \(u_j(t)=1-(j-m+1)t\) for \(m\le j<2m\), so \(t_{2m-2}=1/(m-1)\) and \(\mu_{m-1}=m-1\), while \(R_0(x)\ge1\) precisely for \(x\ge m-1\). Thus among the feasible lengths for any \(m-1\le x<\mu_*\), the largest nominal \(n\), namely that with \(\mu_{n+m-1}\le x<\mu_{n+m}\), gives maximal reach. The candidate at that reach is a valid strategy; at a shared endpoint \(x=\mu_{n+m-1}\) (\(n\ge1\)), its last nominal partial depth \(a_{n-1}\) equals \(\rho\) and simply serves as the first of the \(m\) full visits. As shown in Section~3, no strategy can achieve \(x<m-1\).
+
+To relate the crossovers to the original polynomials, write \(s=\sum_{j=0}^{m-2} a_j\) for the coordinate sum of an initial vector \(a=(a_0,\ldots,a_{m-2})\), denoted \(|a|=s\), and call \(a\) \emph{ordered} if \(0\le a_0\le\cdots\le a_{m-2}\). Define \(p_j(a)\) by
+\[
+ \begin{aligned}
+ p_j(a)&=a_j &&(j<m-1),\\
+ p_{m-1}(a)&=s(a_0-1),\\
+ p_j(a)&=s\bigl(p_{j-m+1}(a)-p_{j-m}(a)\bigr) &&(j\ge m).
+ \end{aligned}
+\]
+These satisfy \(s p_i(a)=\sum_{j=0}^{i+m-1}p_j(a)\) by induction. Let \(\alpha_N\) maximize \(|a|\) among ordered nonnegative initial vectors with \(p_N=\cdots=p_{N+m-2}=0\), as in \cite{BCD}. If \(N<m-1\), the ordering and the zero at \(p_N=a_N\) force the entire initial vector to vanish: the prescribed zero tail includes all initial coordinates from \(N\) onwards. If \(N\ge m-1\), a vector with \(s>0\) gives a nonzero eigenvector \((p_0,\ldots,p_{N-1})\) of \(A_N\) with eigenvalue \(s\), so \(s\le\mu_N\). Conversely normalize the positive eigenvector from Lemma~\ref{lem:zeros} to have sum \(\mu_N\) over its first \(m-1\) coordinates, and append \(m-1\) zeros. Its equations give exactly the recurrence for \(p\); the first \(m-1\) entries are nondecreasing because the ratios \(u_k/u_{k-1}\) are at most \(1\). It therefore realizes \(|\alpha_N|=\mu_N\). Equality in the maximum-norm estimate, or the minimum-ratio propagation applied to any real eigenvector, shows that this maximizing vector is unique. This proves the strict increase in the original claim after the forced initial zeros, as well as the bound by \(\mu_*\).
+
+Set \(N=n+m-1\) and \(t=t_{N+m-1}\), so \(u_{N+m-1}(t)=0\). Summing \(u_{k-1}(t)-u_k(t)=t u_{k-m}(t)\) over \(k=N+1,\ldots,N+m-1\) gives the unscaled sum of the first \(m-1\) entries of the eigenvector \(w\) from Lemma~\ref{lem:zeros}:
+\[
+ \sum_{i=0}^{m-2} w_i=\sum_{j=N-m+1}^{N-1} u_j(t)=t^{-1}u_N(t)=\mu_N u_N(t).
+\]
+Since the desired sum is \(\mu_N\), the normalizing factor is \(1/u_N(t_{N+m-1})\). Because \(w_{N-1}=u_0(t)=1\), the normalized eigenvector \(\tilde w\) has last entry \(1/u_N(t_{N+m-1})=T_n\), and its final \(m\) entries (indices \(n-1,\ldots,n+m-2\) when \(n\ge1\)) are all equal to \(T_n\). In particular, index \(n\) belongs to that constant block both for \(N=n+m-1\) (with \(n=0\) verified directly from \(p_0(\alpha_{m-1})=1=T_0\)) and for \(N=n+m\), while comparing restrictions with \(v_n\) identifies \(T_n\) with \(R_n(\mu_{n+m-1})\):
+\[
+ p_n(\alpha_{n+m-1})=T_n=R_n(\mu_{n+m-1}),\qquad
+ p_n(\alpha_{n+m})=T_{n+1}.
+\]
+For \(n=0\) the matrices \(A_{m-1}\) and \(A_m\) are all ones, giving \(T_0=1\) and \(T_1=m/(m-1)\). Strict increase of \(R_n\) and \eqref{eq:glue} show that the thresholds increase. They are unbounded: at the lower endpoint for \(n\ge1\), \(a_{n-1}=\rho\), and its row implies \(n\le \sum_{i<n}a_i\le\mu_* \rho\). The piecewise maximal reach is continuous and strictly increasing between the glued endpoints. Its inverse is thus exactly the characterization in Theorem~\ref{thm:exact}. The strict partial lengths and actual stopping index at a shared endpoint follow from the equality of the two restricted eigenvectors.
+
+\paragraph{The feasibility correction.}
+The equations \(p_n=\cdots=p_{n+m-2}=\rho>0\) with \(s>|\alpha_n|\), when their initial vector is nonnegative and ordered, have at most one solution. In fact if \(n<m-1\) any entries not fixed by the tail occur among the nonnegative initial entries, so the minimum-ratio argument forces \(s>\mu_n\) when \(n\ge1\). For \(n\ge m-1\) the stipulated \(s>|\alpha_n|=\mu_n\) already gives this. In either case the equations force the positive resolvent vector and the same scalar equation \(R_n(s)=\rho\); for \(n=0\) the tail fixes the entire initial vector. Conversely the resolvent candidate reproduces the polynomial equations for every \(\rho>0\). For \(n\ge m-1\) its initial vector \((a_0,\ldots,a_{m-2})\) is strictly ordered for every \(\rho>0\), although the full trajectory overshoots \(\rho\) and is feasible only for \(\rho\ge T_n\). For \(1\le n<m-1\), however, the cap \(a_n=\rho\) lies inside the initial vector itself, so even ordered existence of the initial vector fails whenever \(0<\rho<T_n\), including valid bounded-search instances with \(1\le\rho<T_n\). This refutes the unrestricted ordered-existence assertion in \cite{BCDpre,BCD} and shows that \(\rho\ge T_n\) is the exact feasibility threshold. For example, \(m=3\), \(n=1\), \(\rho=5/4\) (where \(1<\rho<T_1=3/2\)) would require \(a_1=\rho\) and \((a_0+\rho)(a_0-1)=\rho\); for \(0\le a_0\le\rho\) the left side is at most \(2\rho(\rho-1)=5/8<\rho\), which is impossible.
+
+\section{The selected unbounded strategy}
+As \(\rho\to\infty\), the chosen index \(n\) tends to infinity and \(x\to\mu_*\) by the bracket. The first \(m-1\) coordinates are nonnegative and have sum \(x\), so they are bounded. From any subsequence take a convergent subsequence of these initial coordinates. The recurrence gives convergence at each fixed index, to a nonnegative trajectory \((a_i)_{i\ge0}\) satisfying the infinite equality system at \(\mu_*\). I show that only one such nonnegative trajectory is possible.
+
+Set \(B_i=a_i/q^i\). The recurrence becomes
+\[
+ B_{i+m}=mB_{i+1}-(m-1)B_i,\qquad
+ B_k=\frac{m-1}{m}B_{k-1}+\frac1m B_{k+m-1}\quad(k\ge1).
+\]
+The sequence \(a_i\) is nondecreasing, by its recurrence and nonnegativity. Every linear sequence \(k\mapsto \gamma+\delta k\) solves the convex-combination recurrence above. On \(0,\ldots,N+m-2\), the linear sequence \(k\mapsto k\min_{N\le j\le N+m-2} B_j/(N+m-2)\) lies below \(B\) on the boundary \(k=0\) and \(N\le k\le N+m-2\). By this discrete maximum principle it also lies below on the inside: a negative minimum of the difference at an interior index would propagate one step to the left, until reaching \(0\). Since \(B_j\ge q^{-(j-N)}B_N\) for \(j\ge N\), this comparison at \(k=1\) bounds \(B_N\) by \(q^{m-2}(N+m-2)B_1\). Thus \(B\) has at most linear growth.
+
+Let \(d_i=B_{i+2}-2B_{i+1}+B_i\) and \(\Delta_j=B_{j+1}-B_j\). Writing the recurrence as \(B_{i+m}-B_{i+1}=(m-1)(B_{i+1}-B_i)\) gives \(\sum_{r=1}^{m-1}(\Delta_{i+r}-\Delta_i)=0\), and expressing each \(\Delta_{i+r}-\Delta_i\) as a sum of \(d_{i+h}\) yields \(\sum_{h=0}^{m-2}(m-1-h)d_{i+h}=0\).
+Subtract \((m-1)/m\) times the shifted equation to get
+\[
+ d_i=\frac{1}{m(m-1)}\sum_{h=1}^{m-1}h\,d_{i+h}.
+\]
+The coefficients sum to \(1/2\). Iterating \(k\) times gives the bound
+\[
+ |d_i|\le2^{-k}\max_{i\le j\le i+k(m-1)}|d_j|,
+\]
+whose right side tends to zero by the linear growth estimate. Therefore \(B_i=\gamma+\delta i\) for constants \(\gamma,\delta\). The equality \(a_{m-1}=\mu_*(a_0-1)\) gives \(\gamma=\delta+q\), and the initial sum gives \(\delta=m/(m-1)^2\); here one uses the finite geometric identities
+\[
+ \sum_{i=0}^{m-2} q^{i+1}=\mu_*-m,\qquad
+ \sum_{i=0}^{m-2}(i+1)q^i=(m-1)^2.
+\]
+So \(\gamma=q^2\), and every subsequential limit is the asserted profile. This proves pointwise convergence. Its competitive ratio is \(1+2\mu_*\) by the equality system. No unbounded strategy can do better, since truncating the target range to any finite \(\rho\) preserves its upper guarantee and \(C_m(\rho)\to1+2\mu_*\).
+
+\section{The leading competitive-ratio gap}
+It suffices to estimate the first-zero parameters and the logarithmic growth of the thresholds. At \(t=t_*\), the characteristic polynomial of the recurrence \(u_j=u_{j-1}-t u_{j-m}\) has a double root at \(b=(m-1)/m\); perturbing \(t\) slightly above \(t_*\) splits this double root into a complex-conjugate pair \(r(\theta)e^{\pm i\theta}\). Accordingly, for small \(\theta>0\) put
+\[
+ r(\theta)=\frac{\sin((m-1)\theta)}{\sin(m\theta)},\qquad
+ t(\theta)=r(\theta)^{m-1}\frac{\sin\theta}{\sin(m\theta)}.
+\]
+Both extend continuously to \(0\), with \(r(0)=b\), \(t(0)=t_*\). The Taylor expansion of the sine ratios gives
+\begin{equation}
+ r(\theta)=b(1+O_m(\theta^2)),\qquad
+ \frac{t(\theta)}{t_*}=1+\frac{m(m-1)}2\theta^2+O_m(\theta^4).
+ \label{eq:expansion}
+\end{equation}
+Specifically, \(r(\theta)/b=1+(2m-1)\theta^2/6+O_m(\theta^4)\) and \(m\sin\theta/\sin(m\theta)=1+(m^2-1)\theta^2/6+O_m(\theta^4)\). For all sufficiently large \(J\), choose a small \(\theta_J>0\) with \(t_J=t(\theta_J)\). Existence follows by continuity and the positive quadratic term, which also forces \(\theta_J\to0\).
+
+Using real linear combinations of \(r(\theta)^k e^{\pm ik\theta}\) brackets \(u_k\) directly, without tracking the remaining characteristic roots. For a fixed \(a>0\), define
+\[
+ V_k^{(a)}=r(\theta)^k\,\frac{\sin((k+a)\theta)}{\sin(a\theta)}
+ \quad(k\ge0).
+\]
+This sequence solves \(V_k=V_{k-1}-t(\theta)V_{k-m}\) for \(k\ge m\). To check it, expand the two shifted sines: the sine coefficients match because \(r\sin(m\theta)=\sin((m-1)\theta)\), and the cosine relation is
+\[
+ \cos((m-1)\theta)-r\cos(m\theta)=\frac{\sin\theta}{\sin(m\theta)}.
+\]
+For each fixed \(1\le i<m\), its initial ratio tends to \(b(i+a)/(i+a-1)\). For \(a=m\) these ratios are strictly below \(1\) for small \(\theta\); for \(a=1/2\) they are strictly above \(1\). The right-hand side \(1-t/(r_{i-m+1}\cdots r_{i-1})\) of the ratio recurrence \eqref{eq:ratios} is increasing in each positive argument. Thus the ratios of \(u\) are bracketed by those two comparison sequences as long as the requisite prefixes are positive. The first nonpositive index for \(V^{(a)}\) is \(\lceil\pi/\theta-a\rceil\). Comparing at the first index of failure gives, at \(t=t_J\),
+\[
+ \left\lceil\frac{\pi}{\theta_J}-m\right\rceil
+ \le J\le
+ \left\lceil\frac{\pi}{\theta_J}-\frac12\right\rceil .
+\]
+In particular \(J\theta_J=\pi+O_m(\theta_J)\).
+
+Now let \(N=J-(m-1)\), write \(\theta=\theta_J\) and \(r=r(\theta)\), and put \(L=\pi/\theta\). The upper comparison applies through \(N\). Its sine at \(N\) has argument within \(O_m(\theta)\) of \(\pi\), while \(\sin(\theta/2)\) is bounded below by a constant times \(\theta\). Hence \(u_N(t_J)\le K_m r^N\) for a constant \(K_m>0\). For the lower comparison take \(K=\lfloor L-2m\rfloor\). For large \(J\), \(0\le K<N\), \(N-K\le m+3\), and this index is still in the positive prefix of \(V^{(m)}\). The angle gap from \(\pi\) is between \(m\theta\) and \((m+1)\theta\), so \(u_K(t_J)\ge V_K^{(m)}\ge r^K/2\) for small \(\theta\). For \(K<i\le N\), the next ratio of \(u\) is nonnegative and all positive earlier ratios are at most \(1\); by \eqref{eq:ratios} this forces \(u_i/u_{i-1}\ge t_J\ge t_*\). It follows that \(u_N(t_J)\ge \tfrac12 t_*^{m+3}r^N\), using \(r<1\). Recalling \(T_n=1/u_{n+m-1}(t_{n+2m-2})\) from \eqref{eq:T}, the estimate \eqref{eq:expansion} yields
+\[
+ \log T_n=(n+m-1)\log q+O_m(1).
+\]
+The same expansion and \(J\theta_J\to\pi\) show
+\[
+ J^2\left(\mu_*-\frac1{t_J}\right)
+ \longrightarrow \frac{\mu_*m(m-1)\pi^2}{2}.
+\]
+Finally \(T_n\le\rho<T_{n+1}\) gives \(\log\rho/n\to\log q\), while the two ends of the bracket for \(x\) use consecutive \(J=n+2m-2\) and \(J+1\). Squeezing \(\mu_*-x\) between their gaps and recalling \(C_m(\rho)=1+2x\) proves \eqref{eq:constant}.
+
+\begin{remark}[Check against two rays]
+For \(m=2\) the exact recurrence solution is
+\(u_j(t(\theta))=r(\theta)^j\sin((j+1)\theta)/\sin\theta\), where \(r(\theta)=1/(2\cos\theta)\). It gives
+\[
+ \mu_N=4\cos^2\!\frac{\pi}{N+2},\qquad
+ T_n=\left(2\cos\frac{\pi}{n+3}\right)^{n+1}.
+\]
+These are the crossover quantities in \cite{BCD}, and the gap constant reduces to \(8\pi^2(\log 2)^2\). For \(m\ge3\) the same argument works without closed forms for the zeros of \(u_j\).
+\end{remark}
+
+\section*{Formal verification}
+The accompanying Lean 4 project checks the exact thresholds, the counterexample and corrected existence condition, the optimal ratio over all finite normalized excursion runs, pointwise convergence, and the sharp gap constant. The finite-run proof includes the greedy replay, adjacent exchanges, and the converse construction. It does not assume cyclic order in the comparison class. The initial geometric reduction of continuous paths to excursion runs, including the direct continuous \(\rho=1\) argument, is proved in Section~3 and is not encoded as a theorem about metric-space paths. The audited Lean theorems use only the standard axioms of mathlib.
+
+\section*{AI usage declaration}
+I used GPT 6.3 Astra to assist with the literature search, proof development, Lean formalization, and manuscript drafting. Gemini 4 Neon reviewed the manuscript and edited the exposition.
+
+\begin{thebibliography}{99}
+\bibitem{ADL}
+S. Angelopoulos, C. D\"urr, and T. Lidbetter, \emph{The expanding search ratio of a graph}, STACS 2016, LIPIcs 47, article 9. \href{https://doi.org/10.4230/LIPIcs.STACS.2016.9}{doi:10.4230/LIPIcs.STACS.2016.9}.
+\bibitem{Angelopoulos}
+S. Angelopoulos, \emph{Competitive search in the line and the star with predictions}, MFCS 2023, LIPIcs 272, article 12. \href{https://doi.org/10.4230/LIPIcs.MFCS.2023.12}{doi:10.4230/LIPIcs.MFCS.2023.12}.
+\bibitem{AV}
+S. Angelopoulos and M. Voss, \emph{Online search with maximum clearance}, Proceedings of the AAAI Conference on Artificial Intelligence 35 (2021), 3642--3650. \href{https://doi.org/10.1609/AAAI.V35I5.16480}{doi:10.1609/AAAI.V35I5.16480}.
+\bibitem{BYCR}
+R. Baeza-Yates, J. Culberson, and G. Rawlins, \emph{Searching in the plane}, Information and Computation 106 (1993), 234--252. \href{https://doi.org/10.1006/inco.1993.1054}{doi:10.1006/inco.1993.1054}.
+\bibitem{BCDpre}
+P. Bose, J.-L. De Carufel, and S. Durocher, \emph{Revisiting the problem of searching on a line}, preprint, 2 October 2013, Conjecture 12. \href{https://arxiv.org/abs/1310.1048}{arXiv:1310.1048}.
+\bibitem{BCD}
+P. Bose, J.-L. De Carufel, and S. Durocher, \emph{Searching on a line: A complete characterization of the optimal solution}, Theoretical Computer Science 569 (2015), 24--42, Conjecture 1. \href{https://doi.org/10.1016/j.tcs.2014.12.007}{doi:10.1016/j.tcs.2014.12.007}.
+\bibitem{Gal}
+S. Gal, \emph{Search Games}, Academic Press, New York, 1980.
+\bibitem{IKL}
+C. Icking, R. Klein, and E. Langetepe, \emph{Searching a goal on \(m\) rays within a fixed distance}, 15th European Workshop on Computational Geometry, 1999, extended abstract. \href{https://citeseerx.ist.psu.edu/document?doi=2b07bdeb0cf5c4e4b116a85b35b1e14f9e07277b\&repid=rep1\&type=pdf}{Author text}.
+\bibitem{Krizanc}
+D. Krizanc, \emph{A time-randomness trade-off for search on a line}, preprint, 10 December 2026. \href{https://arxiv.org/abs/2612.17040}{arXiv:2612.17040}.
+\bibitem{LOS}
+A. L\'opez-Ortiz and S. Schuierer, \emph{The ultimate strategy to search on \(m\) rays?}, Theoretical Computer Science 261 (2001), 267--295. \href{https://doi.org/10.1016/S0304-3975(00)00144-4}{doi:10.1016/S0304-3975(00)00144-4}.
+\bibitem{Schuierer}
+S. Schuierer, \emph{Searching on \(m\) bounded rays optimally}, Technical Report 112, Institut f\"ur Informatik, Universit\"at Freiburg, October 1998. \href{https://tr.informatik.uni-freiburg.de/1998/index.html}{Report archive}.
+\end{thebibliography}
+\end{document}
